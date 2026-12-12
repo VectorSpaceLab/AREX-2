@@ -1,0 +1,55 @@
+{
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-5.6-luna",
+  "defaultThinkingLevel": "max",
+  "quietStartup": true,
+  "retry": {
+    "enabled": true,
+    "maxRetries": 5,
+    "baseDelayMs": 2000,
+    "provider": {
+      "maxRetries": 5,
+      "maxRetryDelayMs": 60000
+    }
+  },
+  "httpIdleTimeoutMs": 600000,
+  "compaction": {
+    "enabled": true
+  },
+  "extensions": [
+    "/root/.pi/extensions/block-benchmark-access.ts"
+  ],
+  "packages": [],
+  "small-model-helper": {
+    "features": {
+      "compaction": true,
+      "summaryRetry": true,
+      "bashTimeout": true,
+      "thinkingBudget": true,
+      "textToolRecovery": true,
+      "argumentRepair": true,
+      "schemaNormalization": true,
+      "errorFormatting": true,
+      "statusUI": false
+    },
+    "compaction": {
+      "maxContinuations": 5,
+      "prompt": "Context compaction has completed. Continue executing the original task autonomously from the compacted context. Inspect the current files and state, then keep using tools; do not merely summarize what remains."
+    },
+    "summaryRetry": {
+      "minChars": 50,
+      "maxRetries": 3
+    },
+    "bashTimeout": {
+      "defaultSeconds": 600,
+      "maxSeconds": 3600
+    },
+    "thinkingBudget": {
+      "maxTokens": 65536,
+      "maxRetries": 3
+    },
+    "recovery": {
+      "maxRecoveries": 3
+    }
+  }
+}

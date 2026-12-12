@@ -1,0 +1,27 @@
+{
+  "evaluation": {
+    "method": "regex",
+    "options": {}
+  },
+  "detection": {
+    "invocationMode": "shell",
+    "invocationRegex": {
+      "source": "^(?:/app/submit\\.sh|(?:\\./)?submit\\.sh|(?:.*/)?environment/submit\\.sh)$",
+      "flags": ""
+    },
+    "defaultSolutionPath": "/app/solution.cpp",
+    "feedbackMode": "lines",
+    "feedbackRegex": {
+      "source": "^(?:\\[submit\\]\\s+uuid=(?<uuid>\\S+)\\s*|\\[submit\\]\\s+status=(?<status>\\S+)\\s+score=(?<score>[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][-+]?\\d+)?)\\s+\\(raw=(?<rawScore>[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][-+]?\\d+)?)\\s*\\/\\s*100\\)(?:\\s+code_chars=(?<codeChars>\\d+))?\\s*|\\[submit\\]\\s+detail:\\s*(?<detail>.*)|\\[submit\\]\\s+metrics:\\s*(?<metrics>.*)|\\[submit\\]\\s+unbounded=(?<unboundedScore>[-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][-+]?\\d+)?)\\s*)$",
+      "flags": ""
+    },
+    "answerRegex": {
+      "source": "^Artifact:[\\t ]+(?<path>[^\\r\\n]+)$",
+      "flags": "m"
+    }
+  },
+  "prompts": {
+    "continuation": "Continue the original task autonomously with tools. No submit.sh invocation has been observed yet. Do not finish with only a status summary or compilation check; complete the solution and run `bash submit.sh solution.cpp` to submit it.",
+    "finalReminder": "You have not submitted the solution yet. This is the final automatic reminder before the agent is allowed to stop. Run `bash submit.sh solution.cpp` now, inspect the judge result, and keep fixing and resubmitting if needed. Do not finish with another status summary or compilation-only check."
+  }
+}

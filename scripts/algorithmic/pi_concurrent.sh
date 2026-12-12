@@ -6,7 +6,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 if [[ -d "$REPO_ROOT/.bin" ]]; then
     export PATH="$REPO_ROOT/.bin:$PATH"
 fi
-export UV_DEFAULT_INDEX="${UV_DEFAULT_INDEX:-https://pypi.tuna.tsinghua.edu.cn/simple}"
+export PYTHONPATH="$REPO_ROOT/evaluation/frontier/source${PYTHONPATH:+:$PYTHONPATH}"
 
 CONFIG_PATH="$REPO_ROOT/evaluation/frontier/profiles/pi-codex-luna-base/harbor_pi_codex_luna_5h.conf"
 CONCURRENCY_OVERRIDE=""
@@ -194,8 +194,16 @@ if [[ "$PI_LOCAL_PACKAGES_DOCKER_DIR" != /* \
 fi
 [[ "$PI_PROVIDER_API_KEY_ENV" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] \
     || die "PI_PROVIDER_API_KEY_ENV must be an environment variable name"
-command -v uv >/dev/null 2>&1 || die "uv is required"
+command -v python3 >/dev/null 2>&1 || die "python3 is required"
 command -v jq >/dev/null 2>&1 || die "jq is required"
+extension_prefix="${PI_EXTENSIONS_DOCKER_PATH%/}/"
+extensions="$(jq -r --arg prefix "$extension_prefix" \
+    '.extensions[]? | strings | select(startswith($prefix))' "$PI_SETTINGS_JSON_PATH")"
+while IFS= read -r extension; do
+    [[ -n "$extension" ]] || continue
+    extension_path="$PI_EXTENSIONS_PATH/${extension#"$extension_prefix"}"
+    [[ -e "$extension_path" ]] || die "Pi extension not found: $extension_path"
+done <<< "$extensions"
 if (( PI_DOCKER_CLEANUP_ON_SUCCESS )); then
     [[ -n "$PI_DOCKER_CLEANUP_SCRIPT" ]] \
         || die "set PI_DOCKER_CLEANUP_SCRIPT when cleanup-on-success is enabled"
@@ -442,7 +450,7 @@ build_command() {
         TRIAL_NAME="frontier-cs-${track_slug}-${problem_slug}__${RUN_STAMP}"
     fi
     COMMAND=(
-        uv run frontier harbor trial "$TRACK" "$problem_id"
+        python3 -m frontier_cs.cli harbor trial "$TRACK" "$problem_id"
         -a pi
         -m "$MODEL"
         --agent-timeout "$AGENT_TIMEOUT"

@@ -35,6 +35,11 @@ ignored by Git and are mounted into the judge container.
 
 ## Run
 
+The download command uses the official 188-problem archive from the last
+commit before the v1.1 scoring update.
+
+https://github.com/FrontierCS/Frontier-CS/archive/e6ef46eb4848d99c3c88505d0084284b291bba76.tar.gz
+
 ```bash
 python3 evaluate.py download algorithmic
 python3 evaluate.py algorithmic 1 path/to/solution.cpp --backend docker

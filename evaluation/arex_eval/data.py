@@ -38,10 +38,11 @@ def _safe_target(root: Path, name: str) -> Path:
 
 def extract_tar(path: Path, destination: Path, prefix: str = "") -> None:
     destination.mkdir(parents=True, exist_ok=True)
+    extracted = False
     with tarfile.open(path, "r:*") as archive:
-        for member in archive.getmembers():
+        for member in archive:
             name = member.name
-            if prefix and not name.startswith(prefix):
+            if not member.isfile() or not name.startswith(prefix):
                 continue
             rel = name[len(prefix):] if prefix else name
             if not rel or rel.endswith("/"):
@@ -53,6 +54,9 @@ def extract_tar(path: Path, destination: Path, prefix: str = "") -> None:
                 continue
             with target.open("wb") as handle:
                 shutil.copyfileobj(source, handle)
+            extracted = True
+    if not extracted:
+        raise ValueError(f"No files found under {prefix!r} in {path}")
 
 
 def extract_zip(path: Path, destination: Path, prefix: str = "") -> None:

@@ -19,3 +19,6 @@ data/files/legacy/HLE/*.jsonl
 
 # GitHub Pages copies the repository assets into this directory during CI.
 assets/site/assets/
+
+# Generated Harbor tasks, agent logs, and trial snapshots
+/.frontier-cs/

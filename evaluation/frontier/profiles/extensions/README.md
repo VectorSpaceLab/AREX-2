@@ -1,6 +1,4 @@
-# Optional Pi extensions
+# Pi extensions
 
-Machine-specific Pi extensions can be placed in this directory when running
-`scripts/algorithmic/pi_concurrent.sh`. The repository does not include local
-credentials or private extension packages; an empty directory is valid for the
-base profiles.
+`scripts/algorithmic/pi_concurrent.sh` mounts this directory read-only.
+Each profile lists its required extensions in `settings.json`.
