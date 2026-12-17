@@ -1041,7 +1041,7 @@ def _adapter_module_for_track(track: str) -> tuple[str, Path]:
     if track == "algorithmic":
         return (
             "frontier_cs_algorithm.main",
-            root / "adapters" / "frontier-cs-algorithm" / "src",
+            root / "evaluation" / "frontier" / "source",
         )
     if track == "2.0":
         return (
@@ -1066,7 +1066,7 @@ def _generate_harbor_task(track: str, problem_id: str, output_dir: Path) -> None
         "-m",
         module,
         "--source",
-        str(_repo_root()),
+        str(_repo_root() / "data" if track == "algorithmic" else _repo_root()),
         "--output-dir",
         str(output_dir),
         "--task-ids",
@@ -1877,8 +1877,9 @@ def run_harbor(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
-    if args.track == "algorithmic" and "FRONTIER_CS_ALGORITHMIC_PATH" not in env:
-        env["FRONTIER_CS_ALGORITHMIC_PATH"] = str(_repo_root() / "data" / "algorithmic")
+    if args.track == "algorithmic":
+        env.setdefault("FRONTIER_CS_ALGORITHMIC_PATH", str(_repo_root() / "data" / "algorithmic"))
+        env.setdefault("FRONTIER_CS_ALGORITHMIC_SOURCE", str(_repo_root() / "evaluation" / "frontier" / "judge"))
 
     _progress(f"Starting Harbor trial {task_name}")
     if args.track == "2.0":

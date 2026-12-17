@@ -1,7 +1,7 @@
 # Third-party source notices
 
-The `evaluation/frontier/source` and `evaluation/frontier/judge` snapshots originate
-from [weiwch/Frontier-CS-Algo](https://github.com/weiwch/Frontier-CS-Algo).
+The Frontier-CS evaluator and judge are based on https://github.com/FrontierCS/Frontier-CS.
+See `evaluation/frontier/source/LICENSE` for the MIT license.
 The `evaluation/mle` snapshot originates from
 [qhjqhj00/mle-lite-pi-harness](https://github.com/qhjqhj00/mle-lite-pi-harness).
 Their upstream license and attribution files are kept with each snapshot when

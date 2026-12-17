@@ -1,7 +1,7 @@
 AREX evaluation-suite source snapshots assembled 2026-09-28 from the two archives supplied in
 `inference/code/`:
 
-- Frontier-CS-Algo-release.zip -> `evaluation/frontier/source/`, `evaluation/vendor/harbor/`, `evaluation/frontier/judge/`, and `scripts/algorithmic/`.
+- Frontier-CS evaluation snapshot -> `evaluation/frontier/source/`, `evaluation/vendor/harbor/`, `evaluation/frontier/judge/`, and `scripts/algorithmic/`.
 - mle-lite-pi-harness-main.zip -> `evaluation/mle/`.
 - Existing research evaluator -> `evaluation/research/` (datasets and generated results excluded).
 
